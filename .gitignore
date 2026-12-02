@@ -1,0 +1,8 @@
+.vs/
+bin/
+obj/
+TestResults/
+MarsPart2Report.html
+*.user
+.env
+.env.*

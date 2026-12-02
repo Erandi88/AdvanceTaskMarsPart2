@@ -1,0 +1,160 @@
+﻿using Mars.Part2.Tests.Context;
+using Mars.Part2.Tests.Helpers;
+using Mars.Part2.Tests.Model;
+using Mars.Part2.Tests.Pages;
+using NUnit.Framework;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
+using Reqnroll;
+using System;
+using System.IO;
+
+
+namespace Mars.Part2.Tests.StepDefinitions;
+
+[Binding]
+public sealed class EducationSteps
+{
+    private readonly IWebDriver _driver;
+    private readonly EducationPage _educationPage;
+    private readonly TestDataContext _testData;
+
+    private int _originalEducationCount ;
+
+
+    public EducationSteps(ScenarioContext scenario, TestDataContext testData)
+    {
+        _driver = scenario.Get<IWebDriver>();
+        _educationPage = new EducationPage(_driver);
+        _testData = testData;
+    }
+
+    [Given("I am on the Education tab")]
+    public void GivenIAmOnTheEducationTab()
+    {
+        var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(30));
+
+        var tab = wait.Until(driver =>
+        {
+            var link = driver.FindElement(By.LinkText("Education"));
+            return link.Displayed && link.Enabled ? link : null;
+        });
+
+        tab!.Click();
+    }
+
+    [Given("my profile has no education records")]
+    public void GivenMyProfileHasNoEducationRecords()
+    {
+        Assert.That(_educationPage.GetRecordCount(), Is.Zero,
+            "This scenario requires a profile with no education records.");
+    }
+
+    [When("I select Add New")]
+    public void WhenIOpenTheEducationTabAndSelectAddNew()
+    {
+        _educationPage.ClickAddNew();
+    }
+
+    [When("I cancel without saving")]
+    public void WhenICancelWithoutSaving()
+    {
+        _educationPage.ClickCancel();
+    }
+
+    [Then("the education form should close")]
+    public void ThenTheEducationFormShouldClose()
+    {
+        _educationPage.WaitForFormToClose();
+    }
+
+    [Then("the education list should remain empty")]
+    public void ThenTheEducationListShouldRemainEmpty()
+    {
+        Assert.That(_educationPage.GetRecordCount(), Is.Zero,
+            "Cancelling the Education form should not create a record.");
+    }
+
+    [Given("no education record matches the details in {string}")]
+    public void GivenNoEducationRecordMatchesTheDetailsIn(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var education = JsonReader.Read<EducationData>(path);
+        int matches = _educationPage.CountMatchingRecords(education);
+
+        if (matches == 0)
+            return;
+
+        Assert.That(matches, Is.EqualTo(1),
+            $"Setup cleanup found {matches} rows matching '{fileName}'. No row was deleted.");
+
+        _educationPage.DeleteEducation(
+            country: education.Country,
+            university: education.University,
+            title: education.Title,
+            degree: education.Degree,
+            graduationYear: education.GraduationYear);
+
+        var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+        wait.Message = $"Setup cleanup could not remove the test row from '{fileName}'.";
+        wait.Until(_ => _educationPage.CountMatchingRecords(education) == 0);
+    }
+
+    [Given("I record the current education count")]
+    public void GivenIRecordTheCurrentEducationCount()
+    {
+        _testData.EducationRowCountBeforeAction = _educationPage.GetRecordCount();
+        Console.WriteLine("Current count : " + _educationPage.GetRecordCount());
+    }
+
+    [When("I add an education record using {string}")]
+    public void WhenIAddAnEducationRecordUsing(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var education = JsonReader.Read<EducationData>(path);
+
+        _educationPage.AddEducation(
+            university: education.University,
+            country: education.Country,
+            title: education.Title,
+            degree: education.Degree,
+            graduationYear: education.GraduationYear);
+
+        _testData.CreatedEducations.Add(education);
+    }
+
+    [Then("the education count should be one more than the original count")]
+    public void ThenTheEducationCountShouldBeOneMoreThanTheOriginalCount()
+    {
+        int expectedCount = _testData.EducationRowCountBeforeAction + 1;
+        var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+
+        wait.Message = $"Expected {expectedCount} education records " +
+                       $"(starting count: {_originalEducationCount}).";
+
+        wait.Until(_ => _educationPage.GetRecordCount() == expectedCount);
+    }
+
+    [Then("exactly one education record should match the details in {string}")]
+    public void ThenExactlyOneEducationRecordShouldMatch(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var expected = JsonReader.Read<EducationData>(path);
+
+        Assert.That(_educationPage.CountMatchingRecords(expected), Is.EqualTo(1),
+            $"Expected exactly one education record matching '{fileName}'.");
+    }
+
+    [When("I refresh the profile and reopen the Education tab")]
+    public void WhenIRefreshTheProfileAndReopenTheEducationTab()
+    {
+        _driver.Navigate().Refresh();
+        GivenIAmOnTheEducationTab();
+    }
+}

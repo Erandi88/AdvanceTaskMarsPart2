@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\..\..\Mars Competition - 1\Context\TestDataContext.cs" Link="Context\TestDataContext.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\CommonDriver.cs" Link="Helper\CommonDriver.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\JsonReader.cs" Link="Helper\JsonReader.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\ProfileDataWait.cs" Link="Helper\ProfileDataWait.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\LoginPage.cs" Link="Pages\LoginPage.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0" />
+    <PackageReference Include="ExtentReports" Version="5.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit.Analyzers" Version="3.9.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+    <PackageReference Include="Reqnroll" Version="3.3.4" />
+    <PackageReference Include="Reqnroll.NUnit" Version="3.3.4" />
+    <PackageReference Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
+    <PackageReference Include="Selenium.Support" Version="4.54.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="4.54.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\" />
+    <Folder Include="Helper\" />
+    <Folder Include="Context\" />
+    <Folder Include="TestData\Education\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="TestData\Education\AddValidEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+Feature: Profile education
+
+  Background:
+    Given I am signed in to Mars
+    And I am on the Education tab
+
+  Scenario: Cancel adding an education record to an empty profile
+    Given my profile has no education records
+    When I select Add New
+    And I cancel without saving
+    Then the education form should close
+    And the education list should remain empty
+
+  @education @positive @P2_EDU_001
+  Scenario: Add a valid education record and keep it after refresh
+    Given no education record matches the details in "AddValidEducation.json"
+    And I record the current education count
+    When I add an education record using "AddValidEducation.json"
+    Then the education count should be one more than the original count
+    And exactly one education record should match the details in "AddValidEducation.json"
+    When I refresh the profile and reopen the Education tab
+    Then the education count should be one more than the original count
+    And exactly one education record should match the details in "AddValidEducation.json"
