@@ -75,6 +75,8 @@ public sealed class EducationSteps
             "Cancelling the Education form should not create a record.");
     }
 
+    //Add Education
+
     [Given("no education record matches the details in {string}")]
     public void GivenNoEducationRecordMatchesTheDetailsIn(string fileName)
     {
@@ -156,5 +158,61 @@ public sealed class EducationSteps
     {
         _driver.Navigate().Refresh();
         GivenIAmOnTheEducationTab();
+    }
+
+    //Duplicate education 
+
+    [Given("my Education list contains only the record in {string}")]
+    public void GivenMyEducationListContainsOnlyTheRecordIn(string fileName)
+    {
+        // Reuse the existing setup cleanup for this exact test record.
+        GivenNoEducationRecordMatchesTheDetailsIn(fileName);
+
+        Assert.That(_educationPage.GetRecordCount(), Is.Zero,
+            "The duplicate test requires an empty Education list before setup.");
+
+        // Reuse the existing Add binding, which also tracks the row for cleanup.
+        WhenIAddAnEducationRecordUsing(fileName);
+
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+        var expected = JsonReader.Read<EducationData>(path);
+
+        var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+        wait.Message = "Expected exactly one saved Education row matching the test data.";
+        wait.Until(_ =>
+            _educationPage.GetRecordCount() == 1 &&
+            _educationPage.CountMatchingRecords(expected) == 1);
+    }
+
+    [When("I attempt to add an education record using {string}")]
+    public void WhenIAttemptToAddAnEducationRecordUsing(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var education = JsonReader.Read<EducationData>(path);
+
+        _educationPage.AddEducation(
+            university: education.University,
+            country: education.Country,
+            title: education.Title,
+            degree: education.Degree,
+            graduationYear: education.GraduationYear);
+    }
+
+    [Then("a duplicate education validation message should appear")]
+    public void ThenADuplicateEducationValidationMessageShouldAppear()
+    {
+        _educationPage.WaitForDuplicateEducationWarning();
+    }
+
+    [Then("the education count should be {int}")]
+    public void ThenTheEducationCountShouldBe(int expectedCount)
+    {
+        int actualCount = _educationPage.GetRecordCount();
+
+        Assert.That(actualCount, Is.EqualTo(expectedCount),
+            "The Education list should contain the expected number of rows.");
     }
 }

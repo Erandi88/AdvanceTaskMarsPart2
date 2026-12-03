@@ -21,3 +21,14 @@ Feature: Profile education
     When I refresh the profile and reopen the Education tab
     Then the education count should be one more than the original count
     And exactly one education record should match the details in "AddValidEducation.json"
+
+@education @negative @P2_EDU_002
+Scenario: Reject a duplicate education record
+    Given my Education list contains only the record in "DuplicateEducation.json"
+    When I attempt to add an education record using "DuplicateEducation.json"
+    Then a duplicate education validation message should appear
+    And the education count should be 1
+    When I cancel without saving
+    And I refresh the profile and reopen the Education tab
+    Then the education count should be 1
+    And exactly one education record should match the details in "DuplicateEducation.json"

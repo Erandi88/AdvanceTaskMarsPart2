@@ -230,6 +230,15 @@ public class EducationPage
         removeIcon!.Click();
     }
 
+    public void WaitForDuplicateEducationWarning()
+    {
+        var warning = By.XPath(
+            "//*[normalize-space()='This information is already exist.']");
+
+        _wait.Until(driver =>
+            driver.FindElements(warning).Any(element => element.Displayed));
+    }
+
     private IWebElement WaitForVisibleElement(By locator, bool requireEnabled = false)
     {
         return _wait.Until(driver =>
