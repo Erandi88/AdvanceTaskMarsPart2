@@ -311,4 +311,67 @@ public sealed class EducationSteps
         Assert.That(matchingCount, Is.EqualTo(1),
             "Expected exactly one education record matching the submitted details after refresh.");
     }
+
+    //Delete 
+    private EducationData? _educationToDelete;
+
+    [Given("an education record exists using {string}")]
+    public void GivenAnEducationRecordExistsUsing(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var education = JsonReader.Read<EducationData>(path);
+        education.University = $"{education.University} {Guid.NewGuid():N}";
+
+        _educationToDelete = education;
+        _testData.CreatedEducations.Add(education);
+
+        _educationPage.SubmitEducation(education);
+
+        var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+        wait.Message = "Expected exactly one matching education record before deletion.";
+        wait.Until(_ => _educationPage.CountMatchingRecords(education) == 1);
+    }
+
+    [When("I delete that education record")]
+    public void WhenIDeleteThatEducationRecord()
+    {
+        var education = _educationToDelete
+            ?? throw new InvalidOperationException(
+                "Create the education record before attempting to delete it.");
+
+        _educationPage.DeleteEducation(
+            country: education.Country,
+            university: education.University,
+            title: education.Title,
+            degree: education.Degree,
+            graduationYear: education.GraduationYear);
+    }
+
+    [Then("the education count should be one less than the original count")]
+    public void ThenTheEducationCountShouldBeOneLessThanTheOriginalCount()
+    {
+        int originalCount = _testData.EducationRowCountBeforeAction;
+        int expectedCount = originalCount - 1;
+
+        var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+        wait.Message =
+            $"Expected {expectedCount} education records (starting count: {originalCount}).";
+
+        wait.Until(_ => _educationPage.GetRecordCount() == expectedCount);
+    }
+
+    [Then("the deleted education record should no longer be displayed")]
+    public void ThenTheDeletedEducationRecordShouldNoLongerBeDisplayed()
+    {
+        var education = _educationToDelete
+            ?? throw new InvalidOperationException(
+                "Create the education record before checking its deletion.");
+
+        int matchingCount = _educationPage.CountMatchingRecords(education);
+
+        Assert.That(matchingCount, Is.Zero,
+            $"The education record for '{education.University}' is still displayed.");
+    }
 }

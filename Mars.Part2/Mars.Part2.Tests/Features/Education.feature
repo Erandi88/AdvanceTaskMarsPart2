@@ -74,4 +74,15 @@ Scenario: Save an education record with a 10,000-character university name
     Then the Education success message "Education has been added" should appear
     When I refresh the profile and reopen the Education tab
     Then exactly one education record should match the submitted details
+
+@education @positive
+Scenario: Delete an existing education record
+    Given an education record exists using "DeleteEducation.json"
+    And I record the current education count
+    When I delete that education record
+    Then the education count should be one less than the original count
+    And the deleted education record should no longer be displayed
+    When I refresh the profile and reopen the Education tab
+    Then the education count should be one less than the original count
+    And the deleted education record should no longer be displayed
     
