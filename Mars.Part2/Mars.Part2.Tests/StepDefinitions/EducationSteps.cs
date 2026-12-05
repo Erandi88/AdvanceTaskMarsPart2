@@ -19,7 +19,13 @@ public sealed class EducationSteps
     private readonly EducationPage _educationPage;
     private readonly TestDataContext _testData;
 
+    private EducationData? _longUniversityEducation;
+
     private int _originalEducationCount ;
+
+    private EducationData LongUniversityEducation =>
+    _longUniversityEducation
+    ?? throw new InvalidOperationException("Load the Education JSON first.");
 
 
     public EducationSteps(ScenarioContext scenario, TestDataContext testData)
@@ -254,5 +260,55 @@ public sealed class EducationSteps
     public void ThenTheFieldsSpaceWarningShouldAppear()
     {
         _educationPage.WaitForFieldsSpaceWarning();
+    }
+
+    // add a long characters value for university
+
+    [Given("I have valid education details from {string}")]
+    public void GivenIHaveValidEducationDetailsFrom(string fileName)
+    {
+        var filePath = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        _longUniversityEducation = JsonReader.Read<EducationData>(filePath);
+    } 
+
+    [Given("the university name is exactly {int} characters long")]
+    public void GivenTheUniversityNameIsExactlyCharactersLong(int length)
+    {
+        var education = _longUniversityEducation
+            ?? throw new InvalidOperationException("Load the Education JSON first.");
+
+        const string prefix = "QA-10000-";
+        education.University = prefix + new string('A', length - prefix.Length);
+    }
+
+    [When("I add the education record")]
+    public void WhenIAddTheEducationRecord()
+    {
+        var education = _longUniversityEducation
+            ?? throw new InvalidOperationException("Prepare the education details first.");
+
+        Assert.That(_educationPage.CountMatchingRecords(education), Is.Zero,
+            "A matching record already exists. Use a unique test name before running.");
+
+        _testData.CreatedEducations.Add(education);
+        _educationPage.SubmitEducation(education);
+    }
+
+    [Then("the Education success message \"Education has been added\" should appear")]
+    public void ThenTheEducationSuccessMessageShouldAppear()
+    {
+        _educationPage.WaitForEducationMessage();
+    }
+
+    [Then("exactly one education record should match the submitted details")]
+    public void ThenExactlyOneEducationRecordShouldMatchTheSubmittedDetails()
+    {
+        var expected = LongUniversityEducation;
+        int matchingCount = _educationPage.CountMatchingRecords(expected);
+
+        Assert.That(matchingCount, Is.EqualTo(1),
+            "Expected exactly one education record matching the submitted details after refresh.");
     }
 }

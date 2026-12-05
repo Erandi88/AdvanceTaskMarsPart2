@@ -1,6 +1,7 @@
 ﻿using Mars.Part2.Tests.Model;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using Reqnroll;
 using SeleniumExtras.WaitHelpers;
 using System;
 
@@ -296,6 +297,17 @@ public class EducationPage
             driver.FindElements(warning).Any(element => element.Displayed));
     }
 
+    public void WaitForEducationMessage()
+    {
+        var warning = By.XPath(
+            "//*[normalize-space()='Education has been added']");
+
+        _wait.Until(driver =>
+            driver.FindElements(warning).Any(element => element.Displayed));
+    }
+
+
+
     private IWebElement WaitForVisibleElement(By locator, bool requireEnabled = false)
     {
         return _wait.Until(driver =>
@@ -306,6 +318,8 @@ public class EducationPage
                 : null;
         })!;
     }
+
+   
 
 
 

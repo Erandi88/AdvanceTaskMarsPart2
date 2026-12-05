@@ -65,3 +65,13 @@ Scenario Outline: Reject an education record when a field contains only spaces
       | fileName                       |
       | SpacesOnlyUniversityEducation.json |
       | SpacesOnlyDegreeEducation.json     |
+
+@education @positive
+Scenario: Save an education record with a 10,000-character university name
+    Given I have valid education details from "LongUniversityEducation.json"
+    And the university name is exactly 10000 characters long
+    When I add the education record
+    Then the Education success message "Education has been added" should appear
+    When I refresh the profile and reopen the Education tab
+    Then exactly one education record should match the submitted details
+    
