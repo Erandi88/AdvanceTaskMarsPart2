@@ -240,12 +240,12 @@ public class EducationPage
             driver.FindElements(warning).Any(element => element.Displayed));
     }
 
-    //education required field
+    //education required field and Add spaces for university or Degree
     public void SubmitEducation(EducationData education)
     {
         ClickAddNew();
 
-        if (!string.IsNullOrWhiteSpace(education.University))
+        if (!string.IsNullOrEmpty(education.University))
             EnterUniversity(education.University);
 
         if (!string.IsNullOrWhiteSpace(education.Country))
@@ -254,7 +254,7 @@ public class EducationPage
         if (!string.IsNullOrWhiteSpace(education.Title))
             SelectTitle(education.Title);
 
-        if (!string.IsNullOrWhiteSpace(education.Degree))
+        if (!string.IsNullOrEmpty(education.Degree))
             EnterDegree(education.Degree);
 
         if (!string.IsNullOrWhiteSpace(education.GraduationYear))
@@ -285,6 +285,15 @@ public class EducationPage
 
         return button != null;
 
+    }
+
+    public void WaitForFieldsSpaceWarning()
+    {
+        var warning = By.XPath(
+            "//*[normalize-space()='Education information was invalid']");
+
+        _wait.Until(driver =>
+            driver.FindElements(warning).Any(element => element.Displayed));
     }
 
     private IWebElement WaitForVisibleElement(By locator, bool requireEnabled = false)

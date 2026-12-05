@@ -51,3 +51,17 @@ Scenario Outline: Reject an education record when <field> is missing
       | Title           | MissingTitleEducation.json              |
       | Degree          | MissingDegreeEducation.json             |
       | Graduation Year | MissingGraduationYearEducaotin.json     |
+
+@education @negative
+Scenario Outline: Reject an education record when a field contains only spaces
+    Given I record the current education count
+    When I attempt to add an education record using "<fileName>"
+    Then the Education validation message "Education information was invalid" should appear
+    And the education count should remain unchanged
+    When I refresh the profile and reopen the Education tab
+    Then the education count should remain unchanged
+
+    Examples:
+      | fileName                       |
+      | SpacesOnlyUniversityEducation.json |
+      | SpacesOnlyDegreeEducation.json     |

@@ -249,4 +249,10 @@ public sealed class EducationSteps
         Assert.That(after, Is.EqualTo(before),
             "Submitting incomplete Education details should not add a row.");
     }
+
+    [Then("the Education validation message \"Education information was invalid\" should appear")]
+    public void ThenTheFieldsSpaceWarningShouldAppear()
+    {
+        _educationPage.WaitForFieldsSpaceWarning();
+    }
 }
