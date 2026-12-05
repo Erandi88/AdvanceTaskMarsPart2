@@ -215,4 +215,38 @@ public sealed class EducationSteps
         Assert.That(actualCount, Is.EqualTo(expectedCount),
             "The Education list should contain the expected number of rows.");
     }
+
+    //empty university
+    [When("I submit an education record using {string}")]
+    public void WhenISubmitAnEducationRecordUsing(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var education = JsonReader.Read<EducationData>(path);
+        _educationPage.SubmitEducation(education);
+    }
+
+    [Then("the Education validation message \"Please enter all the fields\" should appear")]
+    public void ThenTheRequiredFieldsWarningShouldAppear()
+    {
+        _educationPage.WaitForRequiredFieldsWarning();
+    }
+
+    [Then("the Education form should remain open")]
+    public void ThenTheEducationFormShouldRemainOpen()
+    {
+        Assert.That(_educationPage.IsEducationFormOpen(), Is.True,
+            "The Education form should stay open after required-field validation.");
+    }
+
+    [Then("the education count should remain unchanged")]
+    public void ThenTheEducationCountShouldRemainUnchanged()
+    {
+        int before = _testData.EducationRowCountBeforeAction;
+        int after = _educationPage.GetRecordCount();
+
+        Assert.That(after, Is.EqualTo(before),
+            "Submitting incomplete Education details should not add a row.");
+    }
 }

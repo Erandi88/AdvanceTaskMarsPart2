@@ -32,3 +32,22 @@ Scenario: Reject a duplicate education record
     And I refresh the profile and reopen the Education tab
     Then the education count should be 1
     And exactly one education record should match the details in "DuplicateEducation.json"
+
+@education @negative
+Scenario Outline: Reject an education record when <field> is missing
+    Given I record the current education count
+    When I submit an education record using "<fileName>"
+    Then the Education validation message "Please enter all the fields" should appear
+    And the Education form should remain open
+    And the education count should remain unchanged
+    When I cancel without saving
+    And I refresh the profile and reopen the Education tab
+    Then the education count should remain unchanged
+
+    Examples:
+      | field           | fileName                                |
+      | University      | MissingUniversityEducation.json         |
+      | Country         | MissingCountryEducation.json            |
+      | Title           | MissingTitleEducation.json              |
+      | Degree          | MissingDegreeEducation.json             |
+      | Graduation Year | MissingGraduationYearEducaotin.json     |

@@ -230,6 +230,7 @@ public class EducationPage
         removeIcon!.Click();
     }
 
+    // duplicate message
     public void WaitForDuplicateEducationWarning()
     {
         var warning = By.XPath(
@@ -237,6 +238,53 @@ public class EducationPage
 
         _wait.Until(driver =>
             driver.FindElements(warning).Any(element => element.Displayed));
+    }
+
+    //education required field
+    public void SubmitEducation(EducationData education)
+    {
+        ClickAddNew();
+
+        if (!string.IsNullOrWhiteSpace(education.University))
+            EnterUniversity(education.University);
+
+        if (!string.IsNullOrWhiteSpace(education.Country))
+            SelectCountry(education.Country);
+
+        if (!string.IsNullOrWhiteSpace(education.Title))
+            SelectTitle(education.Title);
+
+        if (!string.IsNullOrWhiteSpace(education.Degree))
+            EnterDegree(education.Degree);
+
+        if (!string.IsNullOrWhiteSpace(education.GraduationYear))
+            SelectGraduationYear(education.GraduationYear);
+
+        ClickAddButton();
+    }
+
+    public void WaitForRequiredFieldsWarning()
+    {
+        var warning = By.XPath(
+            "//*[normalize-space()='Please enter all the fields']");
+
+        _wait.Until(driver =>
+            driver.FindElements(warning).Any(element => element.Displayed));
+    }
+
+    public bool IsEducationFormOpen()
+    {
+        /*var cancelButton = By.CssSelector("input[type='button'][value='Cancel']");
+        return _driver.FindElements(cancelButton).Any(button => button.Displayed);*/
+
+        var cancelButton = By.CssSelector("input[type='button'][value='Cancel']");
+
+        var button = _wait.Until(driver =>
+            driver.FindElements(cancelButton)
+                  .FirstOrDefault(element => element.Displayed && element.Enabled));
+
+        return button != null;
+
     }
 
     private IWebElement WaitForVisibleElement(By locator, bool requireEnabled = false)
