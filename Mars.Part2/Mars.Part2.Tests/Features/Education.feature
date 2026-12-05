@@ -22,6 +22,16 @@ Feature: Profile education
     Then the education count should be one more than the original count
     And exactly one education record should match the details in "AddValidEducation.json"
 
+@education @positive
+Scenario: Add a second education record
+    Given an education record exists using "AddValidEducation.json"
+    And I record the current education count
+    When I add a second education record using "AddSecondEducation.json"
+    Then the education count should be one more than the original count
+    When I refresh the profile and reopen the Education tab
+    Then the education count should be one more than the original count
+    And both education records should still be displayed exactly once
+
 @education @negative @P2_EDU_002
 Scenario: Reject a duplicate education record
     Given my Education list contains only the record in "DuplicateEducation.json"
@@ -85,4 +95,16 @@ Scenario: Delete an existing education record
     When I refresh the profile and reopen the Education tab
     Then the education count should be one less than the original count
     And the deleted education record should no longer be displayed
+
+@education @positive
+Scenario: Delete the last remaining education record
+    Given my profile has no education records
+    And an education record exists using "DeleteLastEducation.json"
+    And I record the current education count
+    When I delete that education record
+    Then the education count should be one less than the original count
+    When I refresh the profile and reopen the Education tab
+    Then the education count should be one less than the original count
+
+
     

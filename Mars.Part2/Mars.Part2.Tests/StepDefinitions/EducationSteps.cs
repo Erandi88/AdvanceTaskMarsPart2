@@ -374,4 +374,38 @@ public sealed class EducationSteps
         Assert.That(matchingCount, Is.Zero,
             $"The education record for '{education.University}' is still displayed.");
     }
+
+    //Add second record
+    private EducationData? _secondEducation;
+
+    [When("I add a second education record using {string}")]
+    public void WhenIAddASecondEducationRecordUsing(string fileName)
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "TestData", "Education", fileName);
+
+        var education = JsonReader.Read<EducationData>(path);
+        education.University = $"{education.University} {Guid.NewGuid():N}";
+
+        _secondEducation = education;
+        _testData.CreatedEducations.Add(education);
+
+        _educationPage.SubmitEducation(education);
+    }
+
+    [Then("both education records should still be displayed exactly once")]
+    public void ThenBothEducationRecordsShouldStillBeDisplayedExactlyOnce()
+    {
+        var first = _educationToDelete
+            ?? throw new InvalidOperationException("The first education record was not prepared.");
+
+        var second = _secondEducation
+            ?? throw new InvalidOperationException("The second education record was not prepared.");
+
+        Assert.That(_educationPage.CountMatchingRecords(first), Is.EqualTo(1),
+            $"Expected exactly one row for the first university: '{first.University}'.");
+
+        Assert.That(_educationPage.CountMatchingRecords(second), Is.EqualTo(1),
+            $"Expected exactly one row for the second university: '{second.University}'.");
+    }
 }

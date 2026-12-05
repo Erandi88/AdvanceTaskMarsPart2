@@ -117,7 +117,7 @@ namespace Mars.Part2.Tests.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Education.feature.ndjson", 14);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Education.feature.ndjson", 16);
         }
         
         [global::NUnit.Framework.TestAttribute()]
@@ -222,19 +222,17 @@ namespace Mars.Part2.Tests.Features
         }
         
         [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Reject a duplicate education record")]
+        [global::NUnit.Framework.DescriptionAttribute("Add a second education record")]
         [global::NUnit.Framework.CategoryAttribute("education")]
-        [global::NUnit.Framework.CategoryAttribute("negative")]
-        [global::NUnit.Framework.CategoryAttribute("P2_EDU_002")]
-        public async global::System.Threading.Tasks.Task RejectADuplicateEducationRecord()
+        [global::NUnit.Framework.CategoryAttribute("positive")]
+        public async global::System.Threading.Tasks.Task AddASecondEducationRecord()
         {
             string[] tagsOfScenario = new string[] {
                     "education",
-                    "negative",
-                    "P2_EDU_002"};
+                    "positive"};
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "2";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Reject a duplicate education record", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add a second education record", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 26
@@ -251,27 +249,81 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
   await this.FeatureBackgroundAsync();
 #line hidden
 #line 27
-    await testRunner.GivenAsync("my Education list contains only the record in \"DuplicateEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+    await testRunner.GivenAsync("an education record exists using \"AddValidEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 28
-    await testRunner.WhenAsync("I attempt to add an education record using \"DuplicateEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+    await testRunner.AndAsync("I record the current education count", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 29
-    await testRunner.ThenAsync("a duplicate education validation message should appear", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.WhenAsync("I add a second education record using \"AddSecondEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 30
-    await testRunner.AndAsync("the education count should be 1", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.ThenAsync("the education count should be one more than the original count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 31
-    await testRunner.WhenAsync("I cancel without saving", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+    await testRunner.WhenAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 32
-    await testRunner.AndAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.ThenAsync("the education count should be one more than the original count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 33
+    await testRunner.AndAsync("both education records should still be displayed exactly once", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::NUnit.Framework.TestAttribute()]
+        [global::NUnit.Framework.DescriptionAttribute("Reject a duplicate education record")]
+        [global::NUnit.Framework.CategoryAttribute("education")]
+        [global::NUnit.Framework.CategoryAttribute("negative")]
+        [global::NUnit.Framework.CategoryAttribute("P2_EDU_002")]
+        public async global::System.Threading.Tasks.Task RejectADuplicateEducationRecord()
+        {
+            string[] tagsOfScenario = new string[] {
+                    "education",
+                    "negative",
+                    "P2_EDU_002"};
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "3";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Reject a duplicate education record", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 36
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 3
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 37
+    await testRunner.GivenAsync("my Education list contains only the record in \"DuplicateEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 38
+    await testRunner.WhenAsync("I attempt to add an education record using \"DuplicateEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 39
+    await testRunner.ThenAsync("a duplicate education validation message should appear", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 40
+    await testRunner.AndAsync("the education count should be 1", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 41
+    await testRunner.WhenAsync("I cancel without saving", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 42
+    await testRunner.AndAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 43
     await testRunner.ThenAsync("the education count should be 1", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 34
+#line 44
     await testRunner.AndAsync("exactly one education record should match the details in \"DuplicateEducation.json" +
                         "\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
@@ -283,11 +335,11 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
         [global::NUnit.Framework.DescriptionAttribute("Reject an education record when <field> is missing")]
         [global::NUnit.Framework.CategoryAttribute("education")]
         [global::NUnit.Framework.CategoryAttribute("negative")]
-        [global::NUnit.Framework.TestCaseAttribute("University", "MissingUniversityEducation.json", "3", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Country", "MissingCountryEducation.json", "4", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Title", "MissingTitleEducation.json", "5", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Degree", "MissingDegreeEducation.json", "6", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Graduation Year", "MissingGraduationYearEducaotin.json", "7", null)]
+        [global::NUnit.Framework.TestCaseAttribute("University", "MissingUniversityEducation.json", "4", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Country", "MissingCountryEducation.json", "5", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Title", "MissingTitleEducation.json", "6", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Degree", "MissingDegreeEducation.json", "7", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Graduation Year", "MissingGraduationYearEducaotin.json", "8", null)]
         public async global::System.Threading.Tasks.Task RejectAnEducationRecordWhenFieldIsMissing(string field, string fileName, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -305,7 +357,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Reject an education record when <field> is missing", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 37
+#line 47
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -318,28 +370,28 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 3
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 38
+#line 48
     await testRunner.GivenAsync("I record the current education count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 39
+#line 49
     await testRunner.WhenAsync(string.Format("I submit an education record using \"{0}\"", fileName), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 40
+#line 50
     await testRunner.ThenAsync("the Education validation message \"Please enter all the fields\" should appear", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 41
+#line 51
     await testRunner.AndAsync("the Education form should remain open", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 42
+#line 52
     await testRunner.AndAsync("the education count should remain unchanged", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 43
+#line 53
     await testRunner.WhenAsync("I cancel without saving", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 44
+#line 54
     await testRunner.AndAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 45
+#line 55
     await testRunner.ThenAsync("the education count should remain unchanged", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -350,8 +402,8 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
         [global::NUnit.Framework.DescriptionAttribute("Reject an education record when a field contains only spaces")]
         [global::NUnit.Framework.CategoryAttribute("education")]
         [global::NUnit.Framework.CategoryAttribute("negative")]
-        [global::NUnit.Framework.TestCaseAttribute("SpacesOnlyUniversityEducation.json", "8", null)]
-        [global::NUnit.Framework.TestCaseAttribute("SpacesOnlyDegreeEducation.json", "9", null)]
+        [global::NUnit.Framework.TestCaseAttribute("SpacesOnlyUniversityEducation.json", "9", null)]
+        [global::NUnit.Framework.TestCaseAttribute("SpacesOnlyDegreeEducation.json", "10", null)]
         public async global::System.Threading.Tasks.Task RejectAnEducationRecordWhenAFieldContainsOnlySpaces(string fileName, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -368,7 +420,7 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Reject an education record when a field contains only spaces", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 56
+#line 66
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -381,23 +433,23 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 3
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 57
+#line 67
     await testRunner.GivenAsync("I record the current education count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 58
+#line 68
     await testRunner.WhenAsync(string.Format("I attempt to add an education record using \"{0}\"", fileName), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 59
+#line 69
     await testRunner.ThenAsync("the Education validation message \"Education information was invalid\" should appea" +
                         "r", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 60
+#line 70
     await testRunner.AndAsync("the education count should remain unchanged", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 61
+#line 71
     await testRunner.WhenAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 62
+#line 72
     await testRunner.ThenAsync("the education count should remain unchanged", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -414,11 +466,11 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
                     "education",
                     "positive"};
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "10";
+            string pickleIndex = "11";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Save an education record with a 10,000-character university name", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 70
+#line 80
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -431,22 +483,22 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 3
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 71
+#line 81
     await testRunner.GivenAsync("I have valid education details from \"LongUniversityEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 72
+#line 82
     await testRunner.AndAsync("the university name is exactly 10000 characters long", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 73
+#line 83
     await testRunner.WhenAsync("I add the education record", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 74
+#line 84
     await testRunner.ThenAsync("the Education success message \"Education has been added\" should appear", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 75
+#line 85
     await testRunner.WhenAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 76
+#line 86
     await testRunner.ThenAsync("exactly one education record should match the submitted details", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -463,11 +515,11 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
                     "education",
                     "positive"};
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "11";
+            string pickleIndex = "12";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Delete an existing education record", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 79
+#line 89
 this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -480,29 +532,81 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 3
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 80
+#line 90
     await testRunner.GivenAsync("an education record exists using \"DeleteEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 81
+#line 91
     await testRunner.AndAsync("I record the current education count", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 82
+#line 92
     await testRunner.WhenAsync("I delete that education record", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 83
+#line 93
     await testRunner.ThenAsync("the education count should be one less than the original count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 84
+#line 94
     await testRunner.AndAsync("the deleted education record should no longer be displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 85
+#line 95
     await testRunner.WhenAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 86
+#line 96
     await testRunner.ThenAsync("the education count should be one less than the original count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 87
+#line 97
     await testRunner.AndAsync("the deleted education record should no longer be displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::NUnit.Framework.TestAttribute()]
+        [global::NUnit.Framework.DescriptionAttribute("Delete the last remaining education record")]
+        [global::NUnit.Framework.CategoryAttribute("education")]
+        [global::NUnit.Framework.CategoryAttribute("positive")]
+        public async global::System.Threading.Tasks.Task DeleteTheLastRemainingEducationRecord()
+        {
+            string[] tagsOfScenario = new string[] {
+                    "education",
+                    "positive"};
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "13";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Delete the last remaining education record", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 100
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 3
+  await this.FeatureBackgroundAsync();
+#line hidden
+#line 101
+    await testRunner.GivenAsync("my profile has no education records", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 102
+    await testRunner.AndAsync("an education record exists using \"DeleteLastEducation.json\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 103
+    await testRunner.AndAsync("I record the current education count", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 104
+    await testRunner.WhenAsync("I delete that education record", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 105
+    await testRunner.ThenAsync("the education count should be one less than the original count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 106
+    await testRunner.WhenAsync("I refresh the profile and reopen the Education tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 107
+    await testRunner.ThenAsync("the education count should be one less than the original count", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

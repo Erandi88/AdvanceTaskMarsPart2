@@ -78,28 +78,43 @@ public class EducationPage
 
     public int CountMatchingRecords(EducationData expected)
     {
-        var table = _wait.Until(driver =>
-        {
-            var element = driver.FindElement(EducationTable);
-            return element.Displayed ? element : null;
-        });
-
         int matches = 0;
 
-        foreach (var row in table!.FindElements(By.XPath(".//tbody/tr[td]")))
+        _wait.Until(driver =>
         {
-            var cells = row.FindElements(By.XPath("./td"));
-
-            if (cells.Count >= 5
-                && cells[0].Text.Trim() == expected.Country
-                && cells[1].Text.Trim() == expected.University
-                && cells[2].Text.Trim() == expected.Title
-                && cells[3].Text.Trim() == expected.Degree
-                && cells[4].Text.Trim() == expected.GraduationYear)
+            try
             {
-                matches++;
+                var table = driver.FindElements(EducationTable)
+                    .FirstOrDefault(element => element.Displayed);
+
+                if (table is null)
+                    return false;
+
+                int currentMatches = 0;
+
+                foreach (var row in table.FindElements(By.XPath(".//tbody/tr[td]")))
+                {
+                    var cells = row.FindElements(By.XPath("./td"));
+
+                    if (cells.Count >= 5
+                        && cells[0].Text.Trim() == expected.Country
+                        && cells[1].Text.Trim() == expected.University
+                        && cells[2].Text.Trim() == expected.Title
+                        && cells[3].Text.Trim() == expected.Degree
+                        && cells[4].Text.Trim() == expected.GraduationYear)
+                    {
+                        currentMatches++;
+                    }
+                }
+
+                matches = currentMatches;
+                return true;
             }
-        }
+            catch (StaleElementReferenceException)
+            {
+                return false; // Retry with a fresh table and fresh rows.
+            }
+        });
 
         return matches;
     }
