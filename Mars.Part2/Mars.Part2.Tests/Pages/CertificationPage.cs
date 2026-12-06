@@ -24,6 +24,8 @@ namespace Mars.Part2.Tests.Pages
         private static readonly By CertifiedFromInput = By.Name("certificationFrom");
         private static readonly By YearDropdown = By.Name("certificationYear");
         private static readonly By AddButton = By.CssSelector("input[value='Add']");
+        private static readonly By CancelButton = By.CssSelector("input[type='button'][value='Cancel']");
+
         private string GetCertificationRowXPath(string certificate, string certifiedFrom, string year)
         {
             return
@@ -96,15 +98,26 @@ namespace Mars.Part2.Tests.Pages
             return matches;
         }
 
-        public void SubmitCertification(CertificationData certification)
+        public void FillCertificationForm(CertificationData certification)
         {
             WaitForActiveElement(AddNewButton).Click();
-            WaitForActiveElement(CertificateInput).SendKeys(certification.Certificate);
-            WaitForActiveElement(CertifiedFromInput).SendKeys(certification.CertifiedFrom);
 
-            new SelectElement(WaitForActiveElement(YearDropdown))
-                .SelectByText(certification.Year);
+            if (!string.IsNullOrEmpty(certification.Certificate))
+                WaitForActiveElement(CertificateInput).SendKeys(certification.Certificate);
 
+            if (!string.IsNullOrEmpty(certification.CertifiedFrom))
+                WaitForActiveElement(CertifiedFromInput).SendKeys(certification.CertifiedFrom);
+
+            if (!string.IsNullOrEmpty(certification.Year))
+            {
+                new SelectElement(WaitForActiveElement(YearDropdown))
+                    .SelectByText(certification.Year);
+            }
+        }
+
+        public void SubmitCertification(CertificationData certification)
+        {
+            FillCertificationForm(certification);
             WaitForActiveElement(AddButton).Click();
         }
 
@@ -142,11 +155,85 @@ namespace Mars.Part2.Tests.Pages
                 driver.FindElements(warning).Any(element => element.Displayed));
         }
 
+        // //verification - empty data
+        public void WaitForValidationMessage(string expectedMessage)
+        {
+            var messageLocator = By.XPath(
+                $"//*[normalize-space(.)='{expectedMessage}']");
+
+            _wait.Until(driver =>
+                driver.FindElements(messageLocator).Any(element => element.Displayed));
+        }
+
         private IWebElement WaitForActiveElement(By locator)
         {
             return _wait.Until(driver =>
                 driver.FindElements(locator)
                     .FirstOrDefault(element => element.Displayed && element.Enabled))!;
+        }
+
+        // Get table row count
+        public int GetRecordCount()
+        {
+            int count = 0;
+
+            _wait.Until(driver =>
+            {
+                try
+                {
+                    var table = driver.FindElements(CertificationTable)
+                        .FirstOrDefault(element => element.Displayed);
+
+                    if (table is null)
+                        return false;
+
+                    count = table.FindElements(By.XPath(".//tbody/tr[count(td) >= 3]"))
+                        .Count;
+
+                    return true;
+                }
+                catch (StaleElementReferenceException)
+                {
+                    return false; // The table changed while reading it. Try again.
+                }
+            });
+
+            return count;
+        }
+
+        // click the cancel btn
+        public void ClickCancel()
+        {
+            WaitForActiveElement(CancelButton).Click();
+        }
+
+        //close the certificate form
+        public void WaitForFormToClose()
+        {
+            _wait.Until(driver =>
+                !driver.FindElements(CertificateInput).Any(input => input.Displayed));
+        }
+
+        //long name layout
+        public string ReadCertificateNameFromEdit(CertificationData expected)
+        {
+            var editButton = By.XPath(
+                GetCertificationRowXPath(
+                    expected.Certificate,
+                    expected.CertifiedFrom,
+                    expected.Year)
+                + "//i[contains(concat(' ', normalize-space(@class), ' '), ' write ')]");
+
+            WaitForActiveElement(editButton).Click();
+
+            string savedName = WaitForActiveElement(CertificateInput)
+                .GetDomProperty("value")
+                ?? throw new InvalidOperationException("Could not read the saved certificate name.");
+
+            ClickCancel();
+            WaitForFormToClose();
+
+            return savedName;
         }
 
     }

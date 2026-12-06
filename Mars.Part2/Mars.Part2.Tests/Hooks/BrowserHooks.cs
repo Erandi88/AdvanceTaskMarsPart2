@@ -71,6 +71,11 @@ public sealed class BrowserHooks
 
                 if (_testData.CreatedCertifications.Count > 0)
                     CleanupCertifications(driver);
+
+                if (_testData.OriginalDescription is string original)
+                {
+                    new DescriptionPage(driver).SaveDescription(original);
+                }
             }
         }
         catch (Exception error)
