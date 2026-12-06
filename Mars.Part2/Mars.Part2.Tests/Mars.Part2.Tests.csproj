@@ -10,7 +10,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="..\..\..\..\..\Mars Competition - 1\Context\TestDataContext.cs" Link="Context\TestDataContext.cs" />
+    <Compile Include="..\..\..\..\..\Mars Competition - 1\Models\CertificationData.cs" Link="Model\CertificationData.cs" />
     <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\CommonDriver.cs" Link="Helper\CommonDriver.cs" />
     <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\JsonReader.cs" Link="Helper\JsonReader.cs" />
     <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\ProfileDataWait.cs" Link="Helper\ProfileDataWait.cs" />
@@ -41,9 +46,16 @@
     <Folder Include="Helper\" />
     <Folder Include="Context\" />
     <Folder Include="TestData\Education\" />
+    <Folder Include="TestData\Certification\" />
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="TestData\Certification\AddValidCertification.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\DuplicateCertification.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="TestData\Education\AddSecondEducation.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

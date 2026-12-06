@@ -64,14 +64,18 @@ public sealed class BrowserHooks
                 CaptureFailureScreenshot(driver);
             }
 
-            if (driver is not null && _testData.CreatedEducations.Count > 0)
+            if (driver is not null)
             {
-                CleanupEducation(new EducationPage(driver), driver);
+                if (_testData.CreatedEducations.Count > 0)
+                    CleanupEducation(new EducationPage(driver), driver);
+
+                if (_testData.CreatedCertifications.Count > 0)
+                    CleanupCertifications(driver);
             }
         }
-        catch (Exception cleanupError)
+        catch (Exception error)
         {
-            _scenarioReport.Fail($"Cleanup failed: {cleanupError.Message}");
+            _scenarioReport.Fail($"TearDown failed: {error.Message}");
             throw;
         }
         finally
@@ -80,9 +84,7 @@ public sealed class BrowserHooks
         }
 
         if (scenarioError is null)
-        {
             _scenarioReport.Pass("Scenario checks and cleanup completed.");
-        }
     }
 
     [AfterTestRun]
@@ -142,6 +144,18 @@ public sealed class BrowserHooks
             }
 
             _testData.CreatedEducations.Remove(education);
+        }
+    }
+
+    private void CleanupCertifications(IWebDriver driver)
+    {
+        var page = new CertificationPage(driver);
+        page.OpenCertificationsTab();
+
+        foreach (var certification in _testData.CreatedCertifications.ToArray())
+        {
+            page.DeleteCertificationIfExists(certification);
+            _testData.CreatedCertifications.Remove(certification);
         }
     }
 }
