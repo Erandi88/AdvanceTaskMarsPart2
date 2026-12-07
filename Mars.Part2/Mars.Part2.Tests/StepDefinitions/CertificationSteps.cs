@@ -152,6 +152,32 @@ public class CertificationSteps
 
         var certification = JsonReader.Read<CertificationData>(filePath);
 
+        bool nameIsOnlySpaces =
+            !string.IsNullOrEmpty(certification.Certificate)
+            && string.IsNullOrWhiteSpace(certification.Certificate);
+
+
+        bool issuerIsOnlySpaces =
+            !string.IsNullOrEmpty(certification.CertifiedFrom)
+            && string.IsNullOrWhiteSpace(certification.CertifiedFrom);
+
+        if (nameIsOnlySpaces || issuerIsOnlySpaces)
+        {
+            string suffix = Guid.NewGuid().ToString("N")[..8];
+
+            if (nameIsOnlySpaces)
+                certification.CertifiedFrom += $" QA-{suffix}";
+            else
+                certification.Certificate += $" QA-{suffix}";
+
+            _testData.CreatedCertifications.Add(new CertificationData
+            {
+                Certificate = certification.Certificate.Trim(),
+                CertifiedFrom = certification.CertifiedFrom.Trim(),
+                Year = certification.Year
+            });
+        }
+
         _certificationPage.SubmitCertification(certification);
     }
 
