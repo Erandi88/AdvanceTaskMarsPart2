@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    
+   
   </ItemGroup>
 
   <ItemGroup>
@@ -20,6 +20,8 @@
     <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\JsonReader.cs" Link="Helper\JsonReader.cs" />
     <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\ProfileDataWait.cs" Link="Helper\ProfileDataWait.cs" />
     <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\LoginPage.cs" Link="Pages\LoginPage.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\ManageListingsPage.cs" Link="Pages\ManageListingsPage.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\ShareSkillPage.cs" Link="Pages\ShareSkillPage.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -43,11 +45,11 @@
 
   <ItemGroup>
     <Folder Include="Features\" />
-    <Folder Include="Helper\" />
     <Folder Include="Context\" />
     <Folder Include="TestData\Education\" />
     <Folder Include="TestData\Certification\" />
     <Folder Include="TestData\Description\" />
+    <Folder Include="TestData\ManageListings\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -133,6 +135,15 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="TestData\Education\SpacesOnlyUniversityEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\ManageListings\ActiveListing.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\ManageListings\EditListingPrefill.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\ManageListings\ViewSkillExchangeListing.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

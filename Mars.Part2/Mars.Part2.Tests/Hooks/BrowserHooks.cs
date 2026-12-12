@@ -22,6 +22,8 @@ public sealed class BrowserHooks
     private ExtentTest _scenarioReport = null!;
     private IWebDriver? _driver;
 
+    internal const string ListingCleanupKey = "ManageListingsCleanup";
+
     public BrowserHooks(ScenarioContext scenario, TestDataContext testData)
     {
         _scenario = scenario;
@@ -66,6 +68,11 @@ public sealed class BrowserHooks
 
             if (driver is not null)
             {
+                if (_scenario.ContainsKey(ListingCleanupKey))
+                {
+                    var cleanupListings = _scenario.Get<Action>(ListingCleanupKey);
+                    cleanupListings();
+                }
                 if (_testData.CreatedEducations.Count > 0)
                     CleanupEducation(new EducationPage(driver), driver);
 

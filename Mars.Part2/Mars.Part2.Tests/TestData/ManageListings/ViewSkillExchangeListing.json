@@ -1,0 +1,13 @@
+{
+  "title": "QA View Skill Exchange",
+  "description": "I provide Selenium automation practice for an hourly service charge.",
+  "category": "Test Automation",
+  "subcategory": "Selenium",
+  "tags": [ "Selenium" ],
+  "serviceType": "Hourly basis service",
+  "locationType": "Online",
+  "skillTrade": "Skill-exchange",
+  "skillExchangeTags": [ "API Testing" ],
+  "creditAmount": "",
+  "activeStatus": "Active"
+}
