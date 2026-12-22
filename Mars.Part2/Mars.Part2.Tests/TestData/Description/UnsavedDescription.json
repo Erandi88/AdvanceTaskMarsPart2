@@ -1,0 +1,3 @@
+{
+  "description": "This is an unsaved draft for testing what happens when the profile page is refreshed during an edit. It should disappear after refresh, and the original saved description should remain unchanged."
+}

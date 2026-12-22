@@ -1,0 +1,151 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+   
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\..\..\Mars Competition - 1\Context\TestDataContext.cs" Link="Context\TestDataContext.cs" />
+    <Compile Include="..\..\..\..\..\Mars Competition - 1\Models\CertificationData.cs" Link="Model\CertificationData.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\CommonDriver.cs" Link="Helper\CommonDriver.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\JsonReader.cs" Link="Helper\JsonReader.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Helpers\ProfileDataWait.cs" Link="Helper\ProfileDataWait.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\LoginPage.cs" Link="Pages\LoginPage.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\ManageListingsPage.cs" Link="Pages\ManageListingsPage.cs" />
+    <Compile Include="..\..\..\..\Part 1\User Story 2\AdvanceTaskMarsPart1\MarsAdvanced.Tests\Pages\ShareSkillPage.cs" Link="Pages\ShareSkillPage.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0" />
+    <PackageReference Include="ExtentReports" Version="5.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit.Analyzers" Version="3.9.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+    <PackageReference Include="Reqnroll" Version="3.3.4" />
+    <PackageReference Include="Reqnroll.NUnit" Version="3.3.4" />
+    <PackageReference Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
+    <PackageReference Include="Selenium.Support" Version="4.54.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="4.54.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\" />
+    <Folder Include="Context\" />
+    <Folder Include="TestData\Education\" />
+    <Folder Include="TestData\Certification\" />
+    <Folder Include="TestData\Description\" />
+    <Folder Include="TestData\ManageListings\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="TestData\Certification\AddSecondCertification.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\AddValidCertification.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\CancelCertification.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\DuplicateCertification.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\LongCertificateName.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\MissingCertificateName.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\MissingCertificationYear.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\MissingCertifiedFrom.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\SpacesOnlyCertificateName.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Certification\SpacesOnlyCertifiedFrom.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Description\DescriptionStartsWithDigit.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Description\DescriptionStartsWithHash.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Description\EditExistingDescription.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Description\UnsavedDescription.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Description\UpdateValidDescription.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\AddSecondEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\AddValidEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\DeleteEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\DeleteLastEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\DuplicateEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\LongUniversityEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\MissingCountryEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\MissingDegreeEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\MissingGraduationYearEducaotin.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\MissingTitleEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\MissingUniversityEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\SpacesOnlyDegreeEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\Education\SpacesOnlyUniversityEducation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\ManageListings\ActiveListing.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\ManageListings\EditListingPrefill.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TestData\ManageListings\ViewSkillExchangeListing.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
